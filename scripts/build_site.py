@@ -14,7 +14,7 @@ snap = json.loads(data.SNAPSHOT.read_text())
 d, r = data.load()
 L, N, M, S = frozen["chosen_L"], frozen["N"], frozen["m"], frozen["s"]
 idx = breach.quote_indices(d, *data.TEST)
-rows = list(csv.DictReader(open(ROOT / "results" / "test_offered_days.csv")))
+rows = list(csv.DictReader((ROOT / "results" / "test_offered_days.csv").read_text().splitlines()))
 v = np.array([int(x["cand_days"]) for x in rows])
 assert [x["date"] for x in rows] == [str(x) for x in d[idx]]
 b_base = np.array([x["base_breach"] == "1" for x in rows])
@@ -48,8 +48,8 @@ def ticks(mask, y0, h=26):
 
 
 def days_path(days):
-    y = lambda k: round(DAYS_Y[1] - (k - 7) / 83 * (DAYS_Y[1] - DAYS_Y[0]), 2)  # noqa: E731
-    return "M" + " L".join(f"{x_of(d[i])},{y(k)}" for i, k in zip(idx, days))
+    return "M" + " L".join(f"{x_of(d[i])},{round(DAYS_Y[1] - (k - 7) / 83 * (DAYS_Y[1] - DAYS_Y[0]), 2)}"
+                           for i, k in zip(idx, days))
 
 
 years = "".join(f'<line x1="{x_of(np.datetime64(f"{y}-01-01"))}" x2="{x_of(np.datetime64(f"{y}-01-01"))}" '
@@ -65,7 +65,7 @@ ex_k = max((k for k in range(len(idx)) if b_base[k] and not b_cand[k] and str(d[
 ex_i = int(idx[ex_k])
 
 
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 def fmt_date(day) -> str:
@@ -79,7 +79,7 @@ def overlay(i, days_rule):
     far = d[i] + np.timedelta64(int(max(N, days_rule)), "D")
     out = [f'<rect x="{x_of(d[i])}" y="{RATE_Y[0]}" width="{x_of(far) - x_of(d[i])}" height="{RATE_Y[1] - RATE_Y[0]}" class="band"/>']
     for vv, y, lab in [(N, 176, "fixed"), (days_rule, 186, "rule")]:
-        a, _, o = breach.quote_outcomes(d, r, [i], vv, M, S)
+        a = breach.quote_outcomes(d, r, [i], vv, M, S)[0]
         end = d[i] + np.timedelta64(int(vv), "D")
         out.append(f'<rect x="{x_of(d[i])}" y="{y}" width="{max(1.5, x_of(end) - x_of(d[i]))}" height="6" '
                    f'class="{"win" if a[0] else "win-ok"}"/>')
@@ -143,7 +143,7 @@ verdict = res["verdict"]
 mb = res["secondary_matched_baseline"]
 
 payload = {"dates": [str(x) for x in d], "rates": r.tolist(), "L": L, "N": N, "m": M, "s": S, "first": int(idx[0]),
-           "count": int(len(idx)), "v30": v.tolist(), "today": today_days, "W": W, "x0": str(X0), "x1": str(X1),
+           "count": len(idx), "v30": v.tolist(), "today": today_days, "W": W, "x0": str(X0), "x1": str(X1),
            "rate": {"min": rmin, "max": rmax, "y": RATE_Y}, "lanes": [LANE_A, LANE_B], "daysY": DAYS_Y,
            "primary": {"base": P["base_rate"], "cand": P["cand_rate"]}}
 
