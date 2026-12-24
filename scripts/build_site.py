@@ -218,8 +218,9 @@ The {res["quote_dates"]:,} quote dates form only {P["base_episodes"]} and {P["ca
 which is why the interval is wide.</p>
 
 <h3>Where it won and where it lost</h3>
-<p>The rule did well in the years it cut quotes short (2022 and 2025, about 16 and 21 days on average) and badly when
-calm spells led it to offer 40-plus days before the rupee moved (2019 and 2024). Calm did not mean stable.</p>
+<p>It won in four years (2021, 2022, 2025, 2026) and lost in four (2019, 2023, 2024, and 2020 by 0.4 points). The big
+wins came when it cut quotes short (2022 and 2025, about 16 and 21 days on average). Long offers cut both ways: about
+44 days in 2021 won, while 41 to 44 days in 2019 and 2024 lost when the rupee moved.</p>
 <div class="scroll"><table><thead><tr><th>Year</th><th>Quotes</th><th>Fixed {N}</th><th>Rule</th><th>Rule's mean days</th></tr></thead><tbody>{year_rows}</tbody></table></div>
 
 <h3>Other buffers and spreads (declared in advance, descriptive)</h3>

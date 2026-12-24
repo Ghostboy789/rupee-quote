@@ -18,7 +18,7 @@ Each entry: date, what changed, why, and whether any test-period outcome had bee
 ## 2. Calibration day-match made one-sided (25 Dec 2026)
 
 - **Plan:** in tuning, a lookback `L` qualifies only if its calibration mean of offered days is within 0.5 of 30. If none qualifies, widen the 7–90 clip; if that fails, report and stop.
-- **What happened:** no lookback qualified. Calibration means were 32.30 (L = 20), 32.69 (60) and 32.86 (120) days. Widening the clip to 3–120 or 1–180 moved them by at most 0.05 days, because the clip binds on at most 2.2% of quotes. The overshoot comes from volatility drifting down across 2011–2018: each day's scale is set from the previous 500 quote dates, which were rougher.
+- **What happened:** no lookback qualified. Calibration means were 32.30 (L = 20), 32.69 (60) and 32.86 (120) days. Widening the clip to 3–120 or 1–180 moved them by at most 0.06 days, because the clip binds on at most 2.2% of quotes. The overshoot comes from volatility drifting down across 2011–2018: each day's scale is set from the previous 500 quote dates, which were rougher.
 - **Change:** the condition is now one-sided, a calibration mean of at least 29.5 days. This matches test gate 1, which is one-sided because offering more days only makes it harder to have fewer breaches. Decided by the project owner on 25 Dec 2026.
 - **Effect:** all three lookbacks qualify, and L = 20 has the fewest calibration breaches: 698 of 1,855 (37.6%), against 775 (41.8%) for fixed 30 days.
 - **Unchanged:** the test pass rule, all three gates, the margin, the interval method, the grid and the stop on test.

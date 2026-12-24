@@ -28,10 +28,10 @@ The one test run on 2 Jan 2019 – 22 Sep 2026 used 1,978 quote dates, the param
 
 ## What the failure looks like
 
-- **By year, the rule won big in some years and lost in others:**
-  - Won: 2022 (17.5% vs 37.7%) and 2025 (35.7% vs 52.9%). In those years it cut validity to about 16 and 21 days.
-  - Lost: 2019 (29.0% vs 18.0%), 2023 (38.8% vs 33.3%) and 2024 (18.4% vs 14.5%). In 2019 and 2024 calm spells led it to offer about 41–44 days, and the rupee then moved.
-  - Low volatility did not mean the rupee would stay put.
+- **By year, the rule won in four years and lost in four:**
+  - Won: 2021 (12.0% vs 14.7%), 2022 (17.5% vs 37.7%), 2025 (35.7% vs 52.9%) and 2026 (24.3% vs 31.4%). The big wins, 2022 and 2025, came when it cut validity to about 16 and 21 days.
+  - Lost: 2019 (29.0% vs 18.0%), 2020 (39.7% vs 39.3%), 2023 (38.8% vs 33.3%) and 2024 (18.4% vs 14.5%).
+  - Long offers cut both ways. About 44 days in 2021 won. About 41–44 days in 2019 and 2024 lost when the rupee moved.
 - **The sensitivity grid points the same way.** The rule's breach rate is lower in all 9 buffer and spread cells. Only one cell has an interval that excludes zero: a 5% buffer with a 0.5% spread, 5.1% vs 2.8% (difference 2.2 pp, interval 0.2 to 4.8). The grid is descriptive and cannot change the verdict.
 - **Secondary, matched days (deviation 2):** a fixed 32 days, the rule's own average, breaches 32.0%. Against that, the rule's reduction is 15.5%, but the interval (−0.7 to 10.9 pp) still includes zero.
 
