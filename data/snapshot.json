@@ -1,0 +1,10 @@
+{
+  "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+  "last_modified": "Thu, 24 Dec 2026 14:56:39 GMT",
+  "full_csv_sha256": "c3d85b602f1cea7238dce70095ab5446903dae1373e4eae31959d931fd12b627",
+  "full_csv_matches_preregistered_snapshot": false,
+  "series_sha256": "6d23cd27c16626b59a7546685ce4c352c247e6e136016b3099f686fa09abaac1",
+  "rows": 4602,
+  "first": "2009-01-02",
+  "last": "2026-12-21"
+}

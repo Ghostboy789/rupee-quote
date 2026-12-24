@@ -1,0 +1,141 @@
+{
+  "source": "https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx",
+  "months": [
+    {
+      "year": 2009,
+      "rbi_rows": 22,
+      "same_day": 22,
+      "median_abs_pct": 0.196,
+      "max_abs_pct": 0.773
+    },
+    {
+      "year": 2010,
+      "rbi_rows": 22,
+      "same_day": 22,
+      "median_abs_pct": 0.166,
+      "max_abs_pct": 0.849
+    },
+    {
+      "year": 2011,
+      "rbi_rows": 22,
+      "same_day": 22,
+      "median_abs_pct": 0.178,
+      "max_abs_pct": 0.638
+    },
+    {
+      "year": 2012,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.272,
+      "max_abs_pct": 1.111
+    },
+    {
+      "year": 2013,
+      "rbi_rows": 20,
+      "same_day": 20,
+      "median_abs_pct": 0.555,
+      "max_abs_pct": 1.129
+    },
+    {
+      "year": 2014,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.216,
+      "max_abs_pct": 0.619
+    },
+    {
+      "year": 2015,
+      "rbi_rows": 22,
+      "same_day": 22,
+      "median_abs_pct": 0.251,
+      "max_abs_pct": 0.957
+    },
+    {
+      "year": 2016,
+      "rbi_rows": 22,
+      "same_day": 22,
+      "median_abs_pct": 0.146,
+      "max_abs_pct": 0.811
+    },
+    {
+      "year": 2017,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.119,
+      "max_abs_pct": 0.779
+    },
+    {
+      "year": 2018,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.203,
+      "max_abs_pct": 0.792
+    },
+    {
+      "year": 2019,
+      "rbi_rows": 0,
+      "same_day": 0,
+      "median_abs_pct": null,
+      "max_abs_pct": null
+    },
+    {
+      "year": 2020,
+      "rbi_rows": 0,
+      "same_day": 0,
+      "median_abs_pct": null,
+      "max_abs_pct": null
+    },
+    {
+      "year": 2021,
+      "rbi_rows": 0,
+      "same_day": 0,
+      "median_abs_pct": null,
+      "max_abs_pct": null
+    },
+    {
+      "year": 2022,
+      "rbi_rows": 22,
+      "same_day": 22,
+      "median_abs_pct": 0.26,
+      "max_abs_pct": 0.651
+    },
+    {
+      "year": 2023,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.098,
+      "max_abs_pct": 0.492
+    },
+    {
+      "year": 2024,
+      "rbi_rows": 19,
+      "same_day": 19,
+      "median_abs_pct": 0.148,
+      "max_abs_pct": 0.359
+    },
+    {
+      "year": 2025,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.152,
+      "max_abs_pct": 0.634
+    },
+    {
+      "year": 2026,
+      "rbi_rows": 21,
+      "same_day": 21,
+      "median_abs_pct": 0.13,
+      "max_abs_pct": 0.495
+    }
+  ],
+  "same_day_total": 318,
+  "median_abs_pct": 0.194,
+  "share_over_1pct": 0.006,
+  "empty_months": [
+    2019,
+    2020,
+    2021
+  ],
+  "expectation": "median abs difference <= 0.5%",
+  "met": true
+}
