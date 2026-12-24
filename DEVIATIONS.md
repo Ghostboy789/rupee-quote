@@ -24,3 +24,11 @@ Each entry: date, what changed, why, and whether any test-period outcome had bee
 - **Unchanged:** the test pass rule, all three gates, the margin, the interval method, the grid and the stop on test.
 - **Added secondary, declared before the test:** because the candidate may again offer more than 30 days on average, the test also reports a fixed-validity baseline at the candidate's test-period mean offered days (rounded). That mean depends only on rates known on each quote date. This is descriptive and does not change pass or fail.
 - **Test outcomes seen:** none.
+
+## 3. The one test run was triggered by the test suite, not by hand (25 Dec 2026, 00:59 IST)
+
+- **Plan:** run `scripts/run_test.py` once, deliberately, after an independent review of the script.
+- **What happened:** pytest collects files named `*_test.py`, so `make check` imported `scripts/run_test.py` and ran the real test during collection. pytest captured its output, so nothing was shown. The results were written at 00:59:34 and committed with the script in `b0434ad`. The planned review then ran on the committed script. It found nothing that would change the verdict and flagged the accidental run.
+- **Why the run stands:** it used the frozen parameters and code (both hashes checked inside the script), the pinned data and the fixed seed, and the script has not changed since. It is the one run. It was not repeated, and no output was read before this entry was written.
+- **Fix:** `pyproject.toml` now limits pytest to `tests/`.
+- **Test outcomes seen before this entry:** none.
