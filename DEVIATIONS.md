@@ -14,3 +14,13 @@ Each entry: date, what changed, why, and whether any test-period outcome had bee
   - the calibration baseline count of 775 breaches in 1,855 quotes with 85 episodes, and grid rates of 10.3% and 75.4% at the two edges.
 - **What remains unproven:** byte-for-byte identity with the 22 Dec copy.
 - **Test outcomes seen:** none.
+
+## 2. Calibration day-match made one-sided (25 Dec 2026)
+
+- **Plan:** in tuning, a lookback `L` qualifies only if its calibration mean of offered days is within 0.5 of 30. If none qualifies, widen the 7–90 clip; if that fails, report and stop.
+- **What happened:** no lookback qualified. Calibration means were 32.30 (L = 20), 32.69 (60) and 32.86 (120) days. Widening the clip to 3–120 or 1–180 moved them by at most 0.05 days, because the clip binds on at most 2.2% of quotes. The overshoot comes from volatility drifting down across 2011–2018: each day's scale is set from the previous 500 quote dates, which were rougher.
+- **Change:** the condition is now one-sided, a calibration mean of at least 29.5 days. This matches test gate 1, which is one-sided because offering more days only makes it harder to have fewer breaches. Decided by the project owner on 25 Dec 2026.
+- **Effect:** all three lookbacks qualify, and L = 20 has the fewest calibration breaches: 698 of 1,855 (37.6%), against 775 (41.8%) for fixed 30 days.
+- **Unchanged:** the test pass rule, all three gates, the margin, the interval method, the grid and the stop on test.
+- **Added secondary, declared before the test:** because the candidate may again offer more than 30 days on average, the test also reports a fixed-validity baseline at the candidate's test-period mean offered days (rounded). That mean depends only on rates known on each quote date. This is descriptive and does not change pass or fail.
+- **Test outcomes seen:** none.

@@ -1,0 +1,52 @@
+{
+  "quote_dates": 1855,
+  "first": "2011-07-01",
+  "last": "2018-09-28",
+  "baseline": {
+    "days": 30,
+    "breaches": 775,
+    "breach_rate": 0.4178,
+    "episodes": 85
+  },
+  "candidates": [
+    {
+      "L": 20,
+      "mean_days": 32.295,
+      "breaches": 698,
+      "breach_rate": 0.3763,
+      "episodes": 88,
+      "matched": true
+    },
+    {
+      "L": 60,
+      "mean_days": 32.692,
+      "breaches": 762,
+      "breach_rate": 0.4108,
+      "episodes": 86,
+      "matched": true
+    },
+    {
+      "L": 120,
+      "mean_days": 32.86,
+      "breaches": 767,
+      "breach_rate": 0.4135,
+      "episodes": 87,
+      "matched": true
+    }
+  ],
+  "chosen_L": 20,
+  "N": 30,
+  "m": 0.03,
+  "s": 0.01,
+  "vmin": 7,
+  "vmax": 90,
+  "history": 500,
+  "series_sha256": "6d23cd27c16626b59a7546685ce4c352c247e6e136016b3099f686fa09abaac1",
+  "code_sha256": "74626ed7d606ba45d9564196c1dad71e72223dddef719171443e042c3bddd152",
+  "code_files": [
+    "rupeequote/data.py",
+    "rupeequote/breach.py",
+    "rupeequote/rule.py",
+    "rupeequote/calibrate.py"
+  ]
+}

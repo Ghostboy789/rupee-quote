@@ -27,7 +27,7 @@ def calibrate(dates: np.ndarray, rates: np.ndarray) -> dict:
         b = breach.quote_outcomes(dates, rates, idx, v, M, S)[0]
         rows.append({"L": lb, "mean_days": round(float(v.mean()), 3), "breaches": int(b.sum()),
                      "breach_rate": round(float(b.mean()), 4), "episodes": breach.episodes(b),
-                     "matched": bool(abs(v.mean() - N) <= 0.5)})
+                     "matched": bool(v.mean() >= N - 0.5)})  # one-sided: DEVIATIONS.md #2
     ok = [r for r in rows if r["matched"]]
     best = min(r["breaches"] for r in ok) if ok else None
     tied = [r["L"] for r in ok if r["breaches"] == best]

@@ -11,5 +11,5 @@ out |= {"N": calibrate.N, "m": calibrate.M, "s": calibrate.S, "vmin": rule.VMIN,
         "code_sha256": calibrate.code_hash(), "code_files": list(calibrate.FROZEN_FILES)}
 print(json.dumps(out, indent=2))
 if out["chosen_L"] is None:
-    raise SystemExit("no lookback matched 30 days within 0.5 on calibration; see ANALYSIS_PLAN.md risks")
+    raise SystemExit("no lookback offered at least 29.5 days on calibration; see ANALYSIS_PLAN.md risks")
 (data.ROOT / "results" / "frozen_params.json").write_text(json.dumps(out, indent=2) + "\n")
