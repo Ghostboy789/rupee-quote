@@ -1,6 +1,9 @@
 PY = PYTHONPATH=. .venv/bin/python
 
-.PHONY: env data crosscheck calibrate test-run site check
+.PHONY: all env data crosscheck calibrate test-run site check
+
+# From a clean clone: build the env, run the tests, rebuild the site from committed results (no network).
+all: env check site
 
 env:
 	uv venv -p 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
