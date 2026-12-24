@@ -2,7 +2,7 @@
 
 An importer buys a part in euros and promises a garage a fixed rupee price for some number of days. If the rupee weakens before the garage accepts, the margin goes. This project asks whether a validity rule that uses only exchange rates known on the quote date can cause fewer of those margin breaches than a fixed 30 days, while offering at least as many days on average.
 
-**Result: the pre-registered test failed.**
+**Result: the pre-registered test failed.** Site: [rupee-quote.vercel.app](https://rupee-quote.vercel.app)
 
 On 1,978 quote dates from 2 Jan 2019 to 22 Sep 2026:
 
